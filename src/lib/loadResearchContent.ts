@@ -1,6 +1,6 @@
 import type { ResearchContent } from '@/lib/research-content'
-import { readResearchContent } from '@/lib/cms-storage'
+import { loadPublicCmsState } from '@/lib/loadPublicCmsState'
 
 export async function loadResearchContent(): Promise<ResearchContent> {
-  return readResearchContent()
+  return (await loadPublicCmsState()).research
 }
