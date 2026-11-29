@@ -176,5 +176,5 @@ Caused by: stream did not contain valid UTF-8
 - OS: Windows 10 (PowerShell 5.x)
 - 프레임워크: Next.js 14 + TypeScript
 - 배포: Vercel (Linux 환경, UTF-8 필수)
-- 저장소: `github.com/baggychani/HunminSound`
+- 저장소: `github.com/baggychani/Sejongsound`
 - 한글 데이터 파일: `src/data/vowels.ts`, `src/data/consonants.ts` 등

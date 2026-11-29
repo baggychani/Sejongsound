@@ -4,7 +4,7 @@
  *
  * 필요한 환경 변수(서버 전용):
  *   GITHUB_CONTENT_TOKEN  — 이 저장소 Contents 읽기/쓰기 권한이 있는 fine-grained 토큰
- *   GITHUB_CONTENT_REPO   — 기본 'baggychani/HunminSound'
+ *   GITHUB_CONTENT_REPO   — 기본 'baggychani/Sejongsound'
  *   GITHUB_CONTENT_BRANCH — 기본 'main'
  */
 
@@ -21,7 +21,7 @@ function config() {
   if (!token) return null
   return {
     token,
-    repo: process.env.GITHUB_CONTENT_REPO || 'baggychani/HunminSound',
+    repo: process.env.GITHUB_CONTENT_REPO || 'baggychani/Sejongsound',
     branch: process.env.GITHUB_CONTENT_BRANCH || 'main',
   }
 }
