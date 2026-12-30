@@ -11,6 +11,7 @@ import {
   type CompareLetter,
   type CompareVideoKind,
 } from '@/components/showcase/phonetics/CompareOverlay'
+import styles from './Pictogram.module.css'
 import { VideoPlayer } from './VideoPlayer'
 
 interface DualVideoPlayerProps {
@@ -54,6 +55,7 @@ function PictogramImage({ fileName, label }: { fileName: string; label: string }
 
   if (broken) return null
 
+  // 터치 후에도 :hover가 남을 수 있어 마우스 호버는 포인터 이벤트로만 처리한다.
   const shown = hover || held
   const frame = (
     <div className="relative aspect-video w-full overflow-hidden rounded-sm bg-black/90">
@@ -70,7 +72,8 @@ function PictogramImage({ fileName, label }: { fileName: string; label: string }
           src={letterSrc}
           alt=""
           fill
-          className={`pointer-events-none object-contain transition-opacity duration-700 ease-in-out ${shown ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}
+          data-pictogram={fileName}
+          className={`${styles.letter} pointer-events-none object-contain`}
           sizes="(max-width: 640px) 100vw, 33vw"
         />
       ) : null}
@@ -82,7 +85,7 @@ function PictogramImage({ fileName, label }: { fileName: string; label: string }
   return (
     <button
       type="button"
-      className="group block w-full cursor-pointer touch-manipulation bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold/70"
+      className={`${styles.pictogram} block w-full cursor-pointer touch-manipulation bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-gold/70`}
       aria-pressed={shown}
       aria-label={label}
       onPointerEnter={(e) => {

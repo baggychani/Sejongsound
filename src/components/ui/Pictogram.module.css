@@ -1,0 +1,29 @@
+.letter {
+  direction: ltr;
+  opacity: 0;
+  transition: opacity 700ms ease-in-out, transform 700ms ease-in-out;
+}
+
+/* 1500×1320 그림을 16:9 안에 맞췄을 때 각 획의 중심을 회전축으로 쓴다. */
+.letter[data-pictogram='ㅡ.jpg'] {
+  transform-origin: 39.4318% 57.5758%; /* (502, 760) */
+  --aligned: rotate(25.71deg);
+}
+
+.letter[data-pictogram='ㅣ.jpg'] {
+  transform-origin: 47.6349% 67.7273%; /* (694.5, 894) */
+  --aligned: rotate(10.89deg);
+}
+
+.pictogram:is([aria-pressed='true'], :focus-visible) .letter {
+  opacity: 1;
+  transform: var(--aligned, none);
+  /* 0.7초간 나타난 뒤 공명강에 맞춘 각도를 0.7초 더 보여 준다. */
+  transition-delay: 0s, 1.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    transition-duration: 0s;
+  }
+}
